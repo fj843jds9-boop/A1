@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI × Food - あなたの性格タイプにぴったりの食べ物</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <!-- Landing Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">MBTI × Food</span>
+            </h1>
+            <p class="hero-subtitle">あなたの性格タイプにぴったりの食べ物を発見しよう</p>
+            <button class="cta-button" onclick="scrollToTypes()">
+                <span>診断スタート</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17l9.2-9.2M17 17V7H7"/>
+                </svg>
+            </button>
+        </div>
+        <div class="hero-food-circle">
+            <div class="food-orbit">
+                <span class="orbit-item" style="--i:0">🍣</span>
+                <span class="orbit-item" style="--i:1">🍕</span>
+                <span class="orbit-item" style="--i:2">🍰</span>
+                <span class="orbit-item" style="--i:3">🍜</span>
+                <span class="orbit-item" style="--i:4">🥗</span>
+                <span class="orbit-item" style="--i:5">🍔</span>
+                <span class="orbit-item" style="--i:6">🍱</span>
+                <span class="orbit-item" style="--i:7">🧁</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MBTI Types Grid -->
+    <section class="types-section" id="types">
+        <h2 class="section-title">あなたのMBTIタイプを選んでください</h2>
+        <div class="type-groups">
+            <!-- Analysts -->
+            <div class="type-group">
+                <h3 class="group-label">🔬 分析家</h3>
+                <div class="type-cards">
+                    <div class="type-card analyst" onclick="showResult('INTJ')" data-type="INTJ">
+                        <div class="card-icon">🏗️</div>
+                        <div class="card-type">INTJ</div>
+                        <div class="card-name">建築家</div>
+                    </div>
+                    <div class="type-card analyst" onclick="showResult('INTP')" data-type="INTP">
+                        <div class="card-icon">🧠</div>
+                        <div class="card-type">INTP</div>
+                        <div class="card-name">論理学者</div>
+                    </div>
+                    <div class="type-card analyst" onclick="showResult('ENTJ')" data-type="ENTJ">
+                        <div class="card-icon">👑</div>
+                        <div class="card-type">ENTJ</div>
+                        <div class="card-name">指揮官</div>
+                    </div>
+                    <div class="type-card analyst" onclick="showResult('ENTP')" data-type="ENTP">
+                        <div class="card-icon">💡</div>
+                        <div class="card-type">ENTP</div>
+                        <div class="card-name">討論者</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Diplomats -->
+            <div class="type-group">
+                <h3 class="group-label">🌿 外交官</h3>
+                <div class="type-cards">
+                    <div class="type-card diplomat" onclick="showResult('INFJ')" data-type="INFJ">
+                        <div class="card-icon">🔮</div>
+                        <div class="card-type">INFJ</div>
+                        <div class="card-name">提唱者</div>
+                    </div>
+                    <div class="type-card diplomat" onclick="showResult('INFP')" data-type="INFP">
+                        <div class="card-icon">🦄</div>
+                        <div class="card-type">INFP</div>
+                        <div class="card-name">仲介者</div>
+                    </div>
+                    <div class="type-card diplomat" onclick="showResult('ENFJ')" data-type="ENFJ">
+                        <div class="card-icon">🌟</div>
+                        <div class="card-type">ENFJ</div>
+                        <div class="card-name">主人公</div>
+                    </div>
+                    <div class="type-card diplomat" onclick="showResult('ENFP')" data-type="ENFP">
+                        <div class="card-icon">🎭</div>
+                        <div class="card-type">ENFP</div>
+                        <div class="card-name">運動家</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sentinels -->
+            <div class="type-group">
+                <h3 class="group-label">🛡️ 番人</h3>
+                <div class="type-cards">
+                    <div class="type-card sentinel" onclick="showResult('ISTJ')" data-type="ISTJ">
+                        <div class="card-icon">📋</div>
+                        <div class="card-type">ISTJ</div>
+                        <div class="card-name">管理者</div>
+                    </div>
+                    <div class="type-card sentinel" onclick="showResult('ISFJ')" data-type="ISFJ">
+                        <div class="card-icon">🤝</div>
+                        <div class="card-type">ISFJ</div>
+                        <div class="card-name">擁護者</div>
+                    </div>
+                    <div class="type-card sentinel" onclick="showResult('ESTJ')" data-type="ESTJ">
+                        <div class="card-icon">⚖️</div>
+                        <div class="card-type">ESTJ</div>
+                        <div class="card-name">幹部</div>
+                    </div>
+                    <div class="type-card sentinel" onclick="showResult('ESFJ')" data-type="ESFJ">
+                        <div class="card-icon">💝</div>
+                        <div class="card-type">ESFJ</div>
+                        <div class="card-name">領事</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Explorers -->
+            <div class="type-group">
+                <h3 class="group-label">🎯 探検家</h3>
+                <div class="type-cards">
+                    <div class="type-card explorer" onclick="showResult('ISTP')" data-type="ISTP">
+                        <div class="card-icon">🔧</div>
+                        <div class="card-type">ISTP</div>
+                        <div class="card-name">巨匠</div>
+                    </div>
+                    <div class="type-card explorer" onclick="showResult('ISFP')" data-type="ISFP">
+                        <div class="card-icon">🎨</div>
+                        <div class="card-type">ISFP</div>
+                        <div class="card-name">冒険家</div>
+                    </div>
+                    <div class="type-card explorer" onclick="showResult('ESTP')" data-type="ESTP">
+                        <div class="card-icon">🏄</div>
+                        <div class="card-type">ESTP</div>
+                        <div class="card-name">起業家</div>
+                    </div>
+                    <div class="type-card explorer" onclick="showResult('ESFP')" data-type="ESFP">
+                        <div class="card-icon">🎉</div>
+                        <div class="card-type">ESFP</div>
+                        <div class="card-name">エンターテイナー</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeResult()">&times;</button>
+            <div class="modal-header" id="modalHeader">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 class="modal-type" id="modalType"></h2>
+                <p class="modal-name" id="modalName"></p>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description" id="modalDescription"></p>
+                <h3 class="food-title">🍽️ おすすめの食べ物</h3>
+                <div class="food-grid" id="foodGrid"></div>
+                <div class="food-reason" id="foodReason"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="share-button" onclick="shareResult()">
+                    📤 結果をシェア
+                </button>
+                <button class="retry-button" onclick="closeResult()">
+                    🔄 他のタイプを見る
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>MBTI × Food Recommender | あなたの性格に合った食べ物を見つけよう</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
